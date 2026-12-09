@@ -1,0 +1,10 @@
+private.tex
+/stats.tex
+/stats.json
+.stats.log
+.published
+.publish.lock
+*.pdf
+*.aux
+*.log
+*.out

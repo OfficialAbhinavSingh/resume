@@ -1,0 +1,25 @@
+{
+  "_comment": "What each resume number means. Edit here, never in resume.tex. 'upstream' = third-party open-source projects (not mine, not my team's). A merged PR in a repo listed nowhere is reported as UNCLASSIFIED and does not change any number until you classify it.",
+  "author": "OfficialAbhinavSingh",
+  "upstream": ["steipete/CodexBar", "openenv/OpenEnv", "sktime/sktime", "mem0ai/mem0", "steipete/oracle",
+               "CodeGraphContext/CodeGraphContext", "Ritesh381/Scaler-extension", "modelcontextprotocol/conformance",
+               "Litica-AI/litica-sdk", "future-agi/future-agi", "sailingsam/tryjarvis"],
+  "not_upstream": ["mergit-io/Mergit-proto", "mergit-io/mergit", "Reinforce-SST/Reinforce-Student-Dashboard",
+                   "Reinforce-SST/YUVI", "PhongCT1105/Hack-Research", "Viscous106/lehja", "Viscous106/nodeLive",
+                   "ShivenduShivu/SIH122", "ShivenduShivu/Tamper_Resistance_OSModels", "ShivenduShivu/MemoryLayer_for_Agents",
+                   "mahakagarwal7/SIH-APP", "Aspirant200715/PackSense", "PranjaySrivastava/memgit"],
+  "macros": {
+    "OpenEnvPRs":   {"merged": ["openenv/OpenEnv"]},
+    "OpenEnvStars": {"stars": "openenv/OpenEnv"},
+    "LexsiPRs":     {"merged": ["ShivenduShivu/Tamper_Resistance_OSModels"]},
+    "MergitPRs":    {"merged": ["mergit-io/Mergit-proto", "mergit-io/mergit"]},
+    "MemZeroPRs":   {"merged": ["mem0ai/mem0"]},
+    "MemZeroOpen":  {"open": ["mem0ai/mem0"]},
+    "MemZeroStars": {"stars": "mem0ai/mem0"},
+    "CodexBarPRs":  {"merged": ["steipete/CodexBar"]},
+    "CodexBarStars":{"stars": "steipete/CodexBar"},
+    "SktimePRs":    {"merged": ["sktime/sktime"]},
+    "CGCPRs":       {"merged": ["CodeGraphContext/CodeGraphContext"]},
+    "OraclePRs":    {"merged": ["steipete/oracle"]}
+  }
+}

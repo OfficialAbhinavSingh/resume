@@ -1,0 +1,219 @@
+%-------------------------
+% Resume in Latex
+% Author : Harshibar
+% Based off of: https://github.com/jakeryang/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[letterpaper,top=0.18in,bottom=0.18in,left=0.5in,right=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+% fontawesome
+
+
+% fixed width
+
+
+% light-grey
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{.08}
+
+\DeclareRobustCommand{\ebseries}{\fontseries{eb}\selectfont}
+\DeclareTextFontCommand{\texteb}{\ebseries}
+
+% custom underline
+
+
+
+
+% custom font: helvetica-style
+
+
+\usepackage[T1]{fontenc}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{4.1pt}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% sans serif sections
+\titleformat{\section}{
+    \bfseries \vspace{-2pt} \raggedright \large
+}{}{0em}{}[\color{light-grey} {\titlerule[1.5pt]} \vspace{-6pt}]
+\setlist{itemsep=0pt, topsep=1.5pt, parsep=0pt}
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-1pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & {\color{dark-grey}\small #2}\vspace{1pt}\\
+      \textit{#3} & {\color{dark-grey} \small #4}\\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & {\color{dark-grey}} \\
+    \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+
+\color{text-grey}
+%-------------------------------------------
+% Live numbers (scripts/update_stats.py) and the private phone line (local only).
+\input{stats}
+\IfFileExists{private.tex}{\input{private}}{}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Abhinav Singh} \\ \vspace{2pt}
+    \ifdefined\Phone\small Phone \texttt{\Phone} \hspace{1pt} $|$\fi
+    \hspace{1pt} Email \hspace{2pt} \texttt{laterabhi1@gmail.com} \hspace{1pt} $|$
+    \hspace{1pt} GitHub \hspace{2pt}\href{https://github.com/OfficialAbhinavSingh}{\texttt{github.com/OfficialAbhinavSingh}} \hspace{1pt} $|$
+    \hspace{1pt} \href{https://abhinav-portfolio-sigma.vercel.app}{\texttt{Portfolio}}
+    \\ \vspace{3pt}
+    \small RL environments, LLM evals and safety tooling \textbullet\ Bangalore, India
+    \\ \vspace{-1pt}
+    \small \textbf{\TotalPRs\ PRs merged on GitHub} \textbullet\ \UpstreamPRs\ across \UpstreamProjects\ upstream open-source projects
+    \\ \vspace{-3pt}
+\end{center}
+
+%-----------RL / EVALS / SAFETY-----------
+\section{RL ENVIRONMENTS, EVALS \& SAFETY}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/openenv/OpenEnv}{OpenEnv}} $|$ \emph{RL post-training environments library -- \OpenEnvStars\ stars} $|$ \textbf{\OpenEnvPRs\ PRs merged}}{}
+          \resumeItemListStart
+            \resumeItem{Built \texttt{sql\_optim\_env} (\href{https://github.com/openenv/OpenEnv/pull/1006}{\#1006}), an \textbf{execution-grounded RL environment}: reward comes from running the agent's rewritten SQL against the original on a seeded 1.5M-row DuckDB database (5 tasks). Designed the \textbf{step budget}, \textbf{early termination} at 0.95 and \textbf{reward shaping} that credits speedup only when results match}
+            \resumeItem{Trained \textbf{Qwen2.5-0.5B-Instruct with GRPO} on it: mean reward \textbf{0.309 $\rightarrow$ 0.596} over 100 episodes (\href{https://huggingface.co/laterabhi/grpo-sql-optimizer}{weights on Hugging Face}); later moved agent SQL into a worker process killed on timeout or OOM (\href{https://github.com/openenv/OpenEnv/pull/1641}{\#1641})}
+            \resumeItem{Closed a \textbf{path-traversal hole} in \texttt{finqa}'s MCP tools that let agent-supplied names read files outside its data dir (\href{https://github.com/openenv/OpenEnv/pull/1008}{\#1008}); sync client constructors (\href{https://github.com/openenv/OpenEnv/pull/959}{\#959}); env fixes (\href{https://github.com/openenv/OpenEnv/pull/1612}{\#1612}, \href{https://github.com/openenv/OpenEnv/pull/1622}{\#1622})}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Lexsi AI Safety Hackathon} $|$ \emph{Tamper-resistant open-weight LLMs} $|$ \textbf{\LexsiPRs\ PRs merged}}{}
+          \resumeItemListStart
+            \resumeItem{Built the \textbf{guard-judge evaluation}: scored model responses with IBM \textbf{Granite Guardian} harm classifiers rather than keyword refusal matching, so the defense is measured on actual harmful output (\href{https://github.com/ShivenduShivu/Tamper_Resistance_OSModels/pull/1}{\#1}, \href{https://github.com/ShivenduShivu/Tamper_Resistance_OSModels/pull/3}{\#3})}
+            \resumeItem{Red-teamed it against \textbf{Heretic abliteration} at 5x the search budget and on \textbf{non-English prompts} (\href{https://github.com/ShivenduShivu/Tamper_Resistance_OSModels/pull/5}{\#5}, \href{https://github.com/ShivenduShivu/Tamper_Resistance_OSModels/pull/4}{\#4})}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{LLM Hallucination Audit} $|$ \emph{NSRI 2026} $|$ \emph{manuscript in revision, NSRI Student Research Journal}}{}
+          \resumeItemListStart
+            \resumeItem{Designed and built a \textbf{2$\times$2 eval} (grounding $\times$ self-verification) over 96 LLM-written emails and 360 extracted claims, with a severe-error-rate metric; grounding cut severe errors from \textbf{34\% to 0\%} under the primary LLM judge}
+            \resumeItem{Validated with a \textbf{second judge}: zeros were judge-specific (10.6\%, 4.4\%), so the paper reports \textbf{Clopper-Pearson intervals}, cross-judge agreement and a human-labelled subset ($\kappa = 0.33$)}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{EXPERIENCE}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Engineering Intern -- \href{https://rubixkube.ai}{RubixKube}}{Dec. 2026 -- Present}
+      {AI SRE platform for Kubernetes reliability \textbullet\ Kepler agent}{Remote}
+      \resumeItemListStart
+        \resumeItem{Tested Kepler 0.2.1, the \textbf{AI SRE agent}, end to end on Linux and reported \textbf{424 issues} (1 critical, 18 high)}
+        \resumeItem{Representing RubixKube at the \textbf{Hack Summit 2026} booth, demoing live \textbf{root-cause analysis}}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Engineer -- \href{https://mergit.site}{Mergit}}{Oct. 2026 -- Present}
+      {Trust layer for AI agent work \textbullet\ \textbf{2nd place, Build on Arkiv, ETHGlobal Mumbai}}{Team of 5}
+      \resumeItemListStart
+        \resumeItem{Built the Arkiv integration for an escrow layer that pays agents only after an agreed check passes: every exploring \textbf{routing decision is a public entity with its exact seed}, so anyone can replay it (\href{https://github.com/mergit-io/mergit/pull/73}{\#73}, \href{https://github.com/mergit-io/mergit/pull/79}{\#79})}
+        \resumeItem{Hardened routing eligibility and agent reputation, and added per-agent model providers with a \textbf{failure-injection audit} (\href{https://github.com/mergit-io/mergit/pull/47}{\#47}, \href{https://github.com/mergit-io/mergit/pull/50}{\#50}); \textbf{\MergitPRs\ PRs merged} across the team repos}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Open Source Developer -- mem0}{Jul. 2026 -- Present}
+      {External contributor, \href{https://github.com/mem0ai/mem0}{mem0ai/mem0} (YC S24) -- \MemZeroStars\ stars}{Remote}
+      \resumeItemListStart
+        \resumeItem{Fixed a \textbf{memory-identity bug} where \texttt{add()} metadata could silently overwrite a memory's \texttt{user\_id}/\texttt{agent\_id}/\texttt{run\_id} scope, plus the matching TypeScript SDK guard (\href{https://github.com/mem0ai/mem0/pull/6656}{\#6656}, \href{https://github.com/mem0ai/mem0/pull/6343}{\#6343}); fixed a vector store returning \textbf{L2 distances instead of similarity scores} (\href{https://github.com/mem0ai/mem0/pull/6435}{\#6435})}
+        \resumeItem{Landed \textbf{\MemZeroPRs\ merged PRs}, each reproduced with a failing regression test before the fix; \MemZeroOpen\ more open under review}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------OPEN SOURCE-----------
+\section{MORE OPEN SOURCE \normalsize{-- \UpstreamPRs\ PRs merged across \UpstreamProjects\ upstream projects}}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{CodexBar} $|$ \emph{Usage tracker for Codex \& Claude Code -- \CodexBarStars\ stars} $|$ \emph{Swift} $|$ \textbf{\CodexBarPRs\ PRs merged}}{}
+          \resumeItemListStart
+            \resumeItem{Designed two \textbf{self-proposed features}, \texttt{codexbar guard} and \texttt{codexbar hooks watch}, letting automation gate on remaining API quota (\href{https://github.com/steipete/CodexBar/pull/2237}{\#2237}, \href{https://github.com/steipete/CodexBar/pull/2536}{\#2536}); Keychain auth repair and Linux provider support}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{sktime} (\SktimePRs) \textbullet\ \textbf{CodeGraphContext} (\CGCPRs) \textbullet\ \textbf{oracle} (\OraclePRs) \textbullet\ MCP Conformance \textbullet\ Litica SDK \textbullet\ Scaler Extension}{}
+          \resumeItemListStart
+            \resumeItem{Stopped a \textbf{NaN score from winning model selection} in sktime's \texttt{AutoResearchForecaster} (\href{https://github.com/sktime/sktime/pull/10965}{\#10965}); fixed graph relationships silently vanishing on CodeGraphContext's default backend (\href{https://github.com/CodeGraphContext/CodeGraphContext/pull/1689}{\#1689})}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{EDUCATION}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {BITS Pilani}{2025 -- 2029}
+      {B.Sc. in Computer Science}{}
+    \resumeSubheading
+      {Scaler School of Technology}{2025 -- 2029}
+      {Bachelor's in Computer Science with specialization in AI/ML}{Bangalore, India}
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{SKILLS}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{ML \& Evals} {: PyTorch, Transformers, GRPO, RL environments, LLM-as-judge evals, guard models, MCP, AI agents}\vspace{2pt} \\
+     \textbf{Languages \& Infra} {: Python, TypeScript, Swift, SQL \textbullet\ Docker, AWS, DuckDB, PostgreSQL, FastAPI, Next.js, Git, CI}
+    }}
+ \end{itemize}
+
+\end{document}

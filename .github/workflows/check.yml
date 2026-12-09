@@ -1,0 +1,28 @@
+name: check
+# Builds every pull request (draft resume edits) and fails if it no longer fits on 1 page.
+# Publishing happens from the laptop (scripts/publish.sh), because the Actions token cannot see
+# private-repo PRs and would undercount the numbers.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-english poppler-utils >/dev/null
+      - name: Live numbers (public repos only, close enough for a layout check)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_stats.py
+      - name: Build and 1-page check
+        run: scripts/build.sh public preview.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-preview
+          path: preview.pdf
